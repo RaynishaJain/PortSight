@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: portsight-backend
+    runtime: node
+    rootDir: portsight-backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: NODE_ENV
+        value: production
